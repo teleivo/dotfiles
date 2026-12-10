@@ -108,7 +108,7 @@ end
 --- @param bufnr integer? The bufnr to add the import to, defaults to current buffer.
 function M.import(import_path, bufnr)
   bufnr = bufnr or 0
-  local uri = vim.uri_from_bufnr(bufnr)
+  local uri = vim.uri.from_buf(bufnr)
   local command = {
     title = 'Add Go import',
     command = 'gopls.add_import',
@@ -152,7 +152,7 @@ local function find_gomod_uri()
     return
   end
 
-  gomod_uri = vim.uri_from_fname(path)
+  gomod_uri = vim.uri.from_fname(path)
   return gomod_uri
 end
 

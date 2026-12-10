@@ -323,7 +323,7 @@ end
 --- @param path string absolute path to an HTML file
 --- @param query string? query string like '?search=Vec' or fragment like '#method.push'
 local function open(path, query)
-  local _, err = vim.ui.open(vim.uri_from_fname(path) .. (query or ''))
+  local _, err = vim.ui.open(vim.uri.from_fname(path) .. (query or ''))
   if err then
     vim.notify('Rust: failed to open docs: ' .. err, vim.log.levels.ERROR)
   end
@@ -350,7 +350,7 @@ function M.doc_under_cursor()
     end
 
     local uri, fragment = url:match('^([^#]*)(.*)$')
-    local path = vim.uri_to_fname(uri)
+    local path = vim.uri.to_fname(uri)
     if vim.uv.fs_stat(path) then
       open(path, fragment)
       return

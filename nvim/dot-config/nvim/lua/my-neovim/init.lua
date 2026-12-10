@@ -10,7 +10,7 @@ function M.auto_scroll_to_end(bufnr)
 
   -- Set an autocmd to track updates to the buffer
   vim.api.nvim_create_autocmd({ 'BufWritePost', 'TextChanged', 'TextChangedI' }, {
-    buffer = bufnr,
+    buf = bufnr,
     callback = function()
       if vim.api.nvim_get_current_buf() == bufnr then
         -- Scroll to the end if the buffer is active in the current window

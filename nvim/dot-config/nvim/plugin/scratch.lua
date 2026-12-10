@@ -99,7 +99,7 @@ vim.api.nvim_create_user_command('Scratch', function(opts)
   if filetype == 'go' then
     -- autocommand to automatically save the buffer when leaving it to avoid getting prompted
     vim.api.nvim_create_autocmd({ 'BufLeave', 'WinLeave', 'FocusLost' }, {
-      buffer = scratch_bufnr,
+      buf = scratch_bufnr,
       callback = function()
         if vim.api.nvim_buf_is_valid(scratch_bufnr) then
           vim.api.nvim_buf_call(scratch_bufnr, function()

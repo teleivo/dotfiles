@@ -11,14 +11,14 @@ local on_attach = function(client, bufnr)
   if client.server_capabilities.documentHighlightProvider then
     local group = vim.api.nvim_create_augroup('my_lsp', { clear = true })
     vim.api.nvim_create_autocmd('CursorHold', {
-      buffer = bufnr,
+      buf = bufnr,
       callback = function()
         vim.lsp.buf.document_highlight()
       end,
       group = group,
     })
     vim.api.nvim_create_autocmd('CursorMoved', {
-      buffer = bufnr,
+      buf = bufnr,
       callback = function()
         vim.lsp.buf.clear_references()
       end,

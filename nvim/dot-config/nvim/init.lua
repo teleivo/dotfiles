@@ -94,7 +94,7 @@ vim.o.showmode = false
 local group = vim.api.nvim_create_augroup('my_vimrc', { clear = true })
 vim.api.nvim_create_autocmd('TextYankPost', {
   callback = function()
-    vim.hl.on_yank()
+    vim.hl.hl_op()
   end,
   group = group,
   desc = 'Highlight yanked text',
@@ -166,14 +166,14 @@ vim.api.nvim_create_autocmd('LspAttach', {
     if client.server_capabilities.documentHighlightProvider then
       local group = vim.api.nvim_create_augroup('my_lsp_' .. bufnr, { clear = true })
       vim.api.nvim_create_autocmd('CursorHold', {
-        buffer = bufnr,
+        buf = bufnr,
         callback = function()
           vim.lsp.buf.document_highlight()
         end,
         group = group,
       })
       vim.api.nvim_create_autocmd('CursorMoved', {
-        buffer = bufnr,
+        buf = bufnr,
         callback = function()
           vim.lsp.buf.clear_references()
         end,
